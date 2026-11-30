@@ -2,7 +2,7 @@
 // Update this file to change what appears on the site.
 
 // Vite sets this to the deployment base (e.g. `/my-portfolio/` on GitHub Pages).
-const base = import.meta.env.BASE_URL
+export const base = import.meta.env.BASE_URL
 
 export const profile = {
   name: 'Dr Myo Win Aung',
@@ -85,6 +85,7 @@ export const experience = [
     period: '2025 – 2026',
     role: 'Data Analyst',
     organisation: 'MSI Reproductive Choices, Myanmar',
+    logo: 'MSI',
     current: true,
     highlights: [
       'Designed and managed data systems and frameworks for SRH programme monitoring and evaluation.',
@@ -99,6 +100,7 @@ export const experience = [
     period: '2019 – 2024',
     role: 'Assistant Project Manager — Monitoring & Evaluation (Respond Project)',
     organisation: 'MSI Reproductive Choices, Myanmar',
+    logo: 'MSI',
     highlights: [
       'Planned and monitored SRH services for timely and effective delivery.',
       'Supported M&E systems and frameworks for tracking programme performance.',
@@ -112,6 +114,7 @@ export const experience = [
     period: '2018 – 2019',
     role: 'Medical Trainer',
     organisation: 'DKT International Myanmar',
+    logo: 'DKT',
     highlights: [
       'Delivered clinical SRH training to private-sector providers and midwives.',
       'Facilitated contraceptive method training sessions across target regions.',
@@ -123,6 +126,7 @@ export const experience = [
     period: '2016 – 2018',
     role: 'Center Manager',
     organisation: 'MSI Reproductive Choices, Myanmar',
+    logo: 'MSI',
     highlights: [
       'Oversaw daily operations of SRH service centres in Gangaw, Seikphyu, Monywa and Bago.',
       'Supervised clinical and non-clinical staff and maintained service quality and data integrity.',
@@ -135,6 +139,7 @@ export const experience = [
     period: '2016',
     role: 'Medical Doctor',
     organisation: 'MSF-CH, Myanmar',
+    logo: 'MSF',
     highlights: [
       'Provided medical care and consultations in primary healthcare and outreach settings.',
       'Supported emergency vaccination campaigns in hard-to-reach areas.',
@@ -149,11 +154,13 @@ export const education = [
     qualification: 'M.B., B.S.',
     institution: 'University of Medicine 2, Yangon',
     year: '2015',
+    logo: 'UM2',
   },
   {
     qualification: 'PGDip, International Relations',
     institution: 'Yangon University',
     year: '2018',
+    logo: 'YU',
   },
 ]
 
@@ -323,6 +330,9 @@ export const certificates = [
 ]
 
 export const certificateProviders = ['All', 'IBM', 'Google', 'DataCamp', 'WorldQuant']
+
+// Some certificates are issued by two brands (for example IBM on Coursera).
+export const issuerLogos = (issuer) => issuer.split(' · ')
 
 // Eight projects of the WorldQuant University Applied Data Science Lab.
 // Titles follow the published curriculum; descriptions summarise that curriculum.

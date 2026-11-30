@@ -1,4 +1,5 @@
 import { certificates, certificateUrl, wquProjects, wquSourceUrl } from '../data/portfolio'
+import OrgLogo from './OrgLogo'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 import { Document, ExternalLink } from './icons'
@@ -21,6 +22,7 @@ export default function WquProjects() {
 
         <Reveal className="mt-8">
           <div className="flex flex-wrap items-center gap-3">
+            <OrgLogo name="WorldQuant" size="wide" className="mr-1" />
             <a
               href={certificateUrl(award.file)}
               target="_blank"

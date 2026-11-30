@@ -1,4 +1,5 @@
 import { education, profile, skillGroups } from '../data/portfolio'
+import OrgLogo from './OrgLogo'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
@@ -44,7 +45,10 @@ export default function SkillsEducation() {
                     />
                     <p className="font-mono text-xs text-mist-500">{item.year}</p>
                     <p className="mt-1 font-bold text-white">{item.qualification}</p>
-                    <p className="mt-1 text-sm text-mist-400">{item.institution}</p>
+                    <div className="mt-2 flex items-center gap-2.5">
+                      <OrgLogo name={item.logo} size="sm" />
+                      <p className="text-sm text-mist-400">{item.institution}</p>
+                    </div>
                   </li>
                 ))}
               </ol>

@@ -1,4 +1,5 @@
 import { experience } from '../data/portfolio'
+import OrgLogo from './OrgLogo'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
@@ -17,11 +18,12 @@ export default function Experience() {
             <Reveal key={`${job.period}-${job.role}`} delay={Math.min(index * 60, 240)}>
               <article className="grid gap-4 rounded-3xl border border-white/10 bg-ink-900/60 p-6 transition-colors hover:border-teal-400/25 sm:p-8 lg:grid-cols-[190px_1fr] lg:gap-8">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-wide text-teal-400">
+                  <OrgLogo name={job.logo} />
+                  <span className="mt-3 block font-mono text-xs uppercase tracking-wide text-teal-400">
                     {job.period}
                   </span>
                   {job.current && (
-                    <span className="ml-2 inline-flex items-center gap-1.5 rounded-full bg-teal-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-teal-300">
+                    <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-teal-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-teal-300">
                       <span className="h-1.5 w-1.5 rounded-full bg-teal-300" aria-hidden="true" />
                       Current
                     </span>

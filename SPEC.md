@@ -22,11 +22,12 @@ Primary use cases: scan the landing page, explore selected work and experience, 
 ## 3. Content rules
 
 - CV facts are transcribed, not invented. "Selected work" cards are derived from responsibilities and achievements already listed in the CV; no fabricated metrics or outcomes.
-- Certificates show the issuer, completion date, credential identifier where printed, and a verification URL where available. The original PDF remains the source of truth.
+- Certificates show the issuer logo or logos, issuer, completion date, credential identifier where printed, and a verification URL where available. The original PDF remains the source of truth.
 - Contact details shown publicly: email, phone and city-level location. The street address and referee contact details from the CV are deliberately excluded.
 - Certificate PDFs are copied to `public/certificates/` for web delivery. The original files in `cv&certificates/` are left untouched.
 - The downloadable CV is copied to `public/cv/DrMyoWinAung_Resume.pdf`.
 - The profile photo is copied to `public/profile/DrMyoWinAung.jpg` and shown in the header and hero.
+- Issuer logos identify certificates and employers. Where a suitably licensed brand asset exists it is stored locally in `public/logos/`; otherwise a neutral letter mark is used. Logos do not imply endorsement or partnership.
 - Content is centralised in `src/data/portfolio.js` so it can be edited without touching presentation code.
 
 ## 4. Information architecture
@@ -75,7 +76,7 @@ A fixed header provides section navigation, a light/dark theme switch, the activ
 
 - Contact form, analytics, newsletter or any server-side processing.
 - Blog, case-study detail pages or client-side routing.
-- multilingual content, dark/light theme switcher or user accounts.
+- Multilingual content or user accounts.
 - Automatic CV parsing, PDF generation or certificate verification checks.
 
 ## 9. Pending decisions and future work

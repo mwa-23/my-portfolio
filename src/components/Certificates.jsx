@@ -3,10 +3,12 @@ import {
   certificateProviders,
   certificateUrl,
   certificates,
+  issuerLogos,
 } from '../data/portfolio'
+import OrgLogo from './OrgLogo'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { Close, Document, ExternalLink } from './icons'
+import { Close, ExternalLink } from './icons'
 
 export default function Certificates() {
   const [provider, setProvider] = useState('All')
@@ -50,12 +52,15 @@ export default function Certificates() {
                 type="button"
                 onClick={() => setProvider(item)}
                 aria-pressed={provider === item}
-                className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   provider === item
                     ? 'border-teal-400 bg-teal-400 text-ink-950'
                     : 'border-white/15 text-mist-300 hover:border-teal-400/50 hover:text-white'
                 }`}
               >
+                {item !== 'All' && (
+                  <OrgLogo name={item} size={item === 'WorldQuant' ? 'wide' : 'sm'} />
+                )}
                 {item}
               </button>
             ))}
@@ -72,9 +77,11 @@ export default function Certificates() {
                 aria-label={`View ${certificate.title} certificate`}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal-400/10 text-teal-300">
-                    <Document className="h-5 w-5" />
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {issuerLogos(certificate.issuer).map((name) => (
+                      <OrgLogo key={name} name={name} />
+                    ))}
+                  </div>
                   <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-mist-500">
                     {certificate.provider}
                   </span>
@@ -112,11 +119,22 @@ export default function Certificates() {
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4">
-              <div>
-                <h2 className="text-sm font-bold text-white sm:text-base">{active.title}</h2>
-                <p className="mt-1 text-xs text-mist-500">
-                  {active.issuer} · {active.date}
-                </p>
+              <div className="flex items-center gap-3">
+                <div className="hidden items-center gap-2 sm:flex">
+                  {issuerLogos(active.issuer).map((name) => (
+                    <OrgLogo
+                      key={name}
+                      name={name}
+                      size={name === 'WorldQuant University' ? 'wide' : 'sm'}
+                    />
+                  ))}
+                </div>
+                <div>
+                  <h2 className="text-sm font-bold text-white sm:text-base">{active.title}</h2>
+                  <p className="mt-1 text-xs text-mist-500">
+                    {active.issuer} · {active.date}
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
