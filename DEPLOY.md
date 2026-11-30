@@ -26,17 +26,17 @@ git push -u origin main
 
 ## 3. Choose a host
 
-### This repository's GitHub Pages deployment
+### This repository's automatic GitHub Pages deployment
 
-This project deploys to GitHub Pages with the `deploy` script. It builds with `VITE_BASE=/my-portfolio/` and pushes the generated `dist/` to the `gh-pages` branch. Source code stays on `main`:
+This project deploys through `.github/workflows/deploy.yml`. Every push to `main` builds with `VITE_BASE=/my-portfolio/` and publishes the generated `dist/` to GitHub Pages:
 
 ```bash
-npm run deploy
+git add .
+git commit -m "Update portfolio"
+git push
 ```
 
-After changing content, run `npm run deploy` again (and `git push` if you also changed source files). If you rename the repository, update `VITE_BASE` in the `deploy` script in `package.json`.
-
-The live URL is `https://mwa-23.github.io/my-portfolio/`.
+If you rename the repository, update `VITE_BASE` in the workflow to match the new path. The live URL is `https://mwa-23.github.io/my-portfolio/`.
 
 ### Netlify (recommended, simplest alternative)
 

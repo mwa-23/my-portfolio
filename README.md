@@ -45,7 +45,7 @@ The deployable output is in `dist/`. It is fully static — upload it to any sta
 
 ## Publishing
 
-This repository is published at `https://mwa-23.github.io/my-portfolio/`. After making changes, push source to `main` and run `npm run deploy` to refresh the GitHub Pages site. See [DEPLOY.md](DEPLOY.md) for other hosting options.
+Every push to `main` automatically builds and deploys the site to GitHub Pages: `https://mwa-23.github.io/my-portfolio/`. See [DEPLOY.md](DEPLOY.md) for other hosting options.
 
 ## Updating content
 
