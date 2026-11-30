@@ -1,16 +1,19 @@
 // All content is transcribed from the CV and certificates in `cv&certificates/`.
 // Update this file to change what appears on the site.
 
+// Vite sets this to the deployment base (e.g. `/my-portfolio/` on GitHub Pages).
+const base = import.meta.env.BASE_URL
+
 export const profile = {
   name: 'Dr Myo Win Aung',
   initials: 'MWA',
-  photo: '/profile/DrMyoWinAung.jpg',
+  photo: `${base}profile/DrMyoWinAung.jpg`,
   role: 'Data Analyst',
   secondaryRole: 'Monitoring & Evaluation',
   location: 'Yangon, Myanmar',
   email: 'mwaung1189@gmail.com',
   phone: '+959-5072094',
-  cvFile: '/cv/DrMyoWinAung_Resume.pdf',
+  cvFile: `${base}cv/DrMyoWinAung_Resume.pdf`,
   tagline: 'Turning field data into decisions that move programmes forward.',
   summary: [
     'Data analyst and public-health programme professional with 10+ years across sexual and reproductive health (SRH) monitoring, evaluation and service delivery.',
@@ -395,4 +398,4 @@ export const wquProjects = [
 
 // Keep `&` literal in the path: some static servers do not decode `%26` in filenames.
 export const certificateUrl = (file) =>
-  `/certificates/${encodeURIComponent(file).replace(/%26/g, '&')}`
+  `${base}certificates/${encodeURIComponent(file).replace(/%26/g, '&')}`

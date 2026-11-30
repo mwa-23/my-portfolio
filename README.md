@@ -57,7 +57,7 @@ To add or replace a certificate:
 2. Add an entry to the `certificates` array in `src/data/portfolio.js` with `file` set to the exact PDF filename (including spaces and punctuation). The `certificateUrl` helper encodes the filename for the browser.
 3. Update `certificateProviders` if the new issuer needs its own filter option.
 
-Keep the original documents in `cv&certificates/` as the source of truth. To refresh the downloadable CV, copy the updated PDF over `public/cv/DrMyoWinAung_Resume.pdf`. To change the photo, copy the new image over `public/profile/DrMyoWinAung.jpg` (or update `profile.photo` in the data file if the filename differs).
+Keep the original documents in `cv&certificates/` as the source of truth. To refresh the downloadable CV, copy the updated PDF over `public/cv/DrMyoWinAung_Resume.pdf`. To change the photo, copy the new image over `public/profile/DrMyoWinAung.jpg` (or update `profile.photo` in the data file if the filename differs). Asset URLs use `import.meta.env.BASE_URL`, so they work both at the domain root and on a GitHub Pages subpath.
 
 The eight WorldQuant University projects are stored in `wquProjects` in the same data file. Their titles and scope follow the [official curriculum](https://www.wqu.edu/data-science-lab) and the WQU Credly badge criteria. Edit or extend that array to change the WQU Lab section; course notebooks are not included.
 
